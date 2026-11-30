@@ -2113,5 +2113,19 @@
     ],
     "image": "/media/adidas-black-zip-tracksuit.jpg",
     "available": true
+  },
+  {
+    "name": "The North Face Men's Full-Zip Tracksuit",
+    "price": 70,
+    "colors": "Black",
+    "description": "Men's two-piece black tracksuit featuring a full-zip jacket with side pockets and white The North Face logo. Matching tapered joggers with ribbed ankle cuffs. Stylish sporty design, ideal for training and everyday casual wear.",
+    "sizes": [
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL"
+    ],
+    "image": "/media/north-face-black-light-2.jpg",
+    "available": true
   }
 ]
