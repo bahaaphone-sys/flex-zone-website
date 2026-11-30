@@ -2036,5 +2036,13 @@
     ],
     "image": "/media/nike-white-black-small.jpg",
     "available": true
+  },
+  {
+    "name": "Nike Men's Hoodie Tracksuit",
+    "price": 65,
+    "colors": "Olive Green",
+    "description": "Men's two-piece tracksuit featuring a pullover hoodie with adjustable drawstrings, kangaroo pocket, matching tapered joggers, ribbed cuffs and white Nike logos. Perfect for sports and everyday casual wear.",
+    "image": "/media/nike-green-black-small.jpg",
+    "available": true
   }
 ]
