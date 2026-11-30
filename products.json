@@ -2088,5 +2088,16 @@
     ],
     "image": "/media/adidas-hoodie-black-optimized.jpg",
     "available": true
+  },
+  {
+    "name": "Adidas Men's Hoodie Tracksuit",
+    "price": 65,
+    "colors": "White / Black",
+    "description": "Men's two-piece tracksuit featuring a white pullover hoodie with adjustable drawstrings, kangaroo pocket, black sleeve accents and Adidas logo. Paired with black tapered joggers featuring dark gray diagonal stripes and ribbed ankle cuffs. Ideal for sports and everyday casual wear.",
+    "sizes": [
+      "Xl 2xl 3xl 4xl"
+    ],
+    "image": "/media/adidas-white-black-product.jpg",
+    "available": true
   }
 ]
