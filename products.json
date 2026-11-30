@@ -2099,5 +2099,19 @@
     ],
     "image": "/media/adidas-white-black-product.jpg",
     "available": true
+  },
+  {
+    "name": "Adidas Men's Full-Zip Tracksuit",
+    "price": 70,
+    "colors": "Black",
+    "description": "Men's two-piece black tracksuit featuring a full-zip jacket with a stand-up collar, side pockets, and white Adidas logo. Matching tapered joggers with side pockets and ribbed ankle cuffs. Clean sporty design, ideal for training and everyday casual wear.",
+    "sizes": [
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL"
+    ],
+    "image": "/media/adidas-black-zip-tracksuit.jpg",
+    "available": true
   }
 ]
