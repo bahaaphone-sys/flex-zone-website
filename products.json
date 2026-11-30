@@ -2055,5 +2055,16 @@
     ],
     "image": "/media/north-face-hoodie-gray-black-small.jpg",
     "available": true
+  },
+  {
+    "name": "The North Face Men's Hoodie Tracksuit",
+    "price": 65,
+    "colors": " Blak",
+    "description": "Men's two-piece tracksuit featuring a gray pullover hoodie with adjustable drawstrings, kangaroo pocket and black logo, paired with black tapered joggers with a white logo and ribbed ankle cuffs. Ideal for sports and everyday casual wear.",
+    "sizes": [
+      "Xl 2xl 3xl 4xl"
+    ],
+    "image": "/media/north-face-black-light.jpg",
+    "available": true
   }
 ]
