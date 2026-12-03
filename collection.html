@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010">
+<title>FLEX ZONE | Shop the Collection</title><meta name="description" content="Browse all products and current prices. Order on WhatsApp.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FLEX ZONE"><meta property="og:title" content="FLEX ZONE | Shop the Collection">
+<meta property="og:description" content="Sportswear collection. Delivery all over Lebanon.">
+<meta property="og:url" content="https://bahaaphone-sys.github.io/flex-zone-website/collection.html"><meta property="og:image" content="https://bahaaphone-sys.github.io/flex-zone-website/flex-zone-campaign.webp"><meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#101010;color:white;font-family:system-ui,-apple-system,sans-serif}header{text-align:center;padding:18px;border-bottom:1px solid #333}header a{color:white;text-decoration:none;font-size:26px;font-weight:900}main{max-width:1100px;margin:auto;padding:20px 14px 45px}.hero{text-align:center;background:linear-gradient(115deg,rgba(10,10,10,.93),rgba(10,10,10,.55)),url(./flex-zone-campaign.webp) center/cover;color:#fff;padding:32px 14px;border-radius:18px;margin-bottom:20px}.sale-photo{width:100%;height:auto;display:block;border-radius:18px;margin-bottom:20px}.hero h1{font-size:clamp(32px,7vw,60px);margin:8px 0}.hero h2{font-size:18px}.hero small{color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,46%),1fr));gap:14px}.card{background:#1e1e1e;border:1px solid #333;border-radius:14px;overflow:hidden}.card img{width:100%;aspect-ratio:1;object-fit:contain;background:white}.info{padding:12px}.name{font-weight:800;font-size:14px;min-height:40px}.prices{margin:12px 0}.old{color:#aaa;text-decoration:line-through;margin-right:9px}.new{font-size:23px;color:#f76;font-weight:900}.tag{background:#a22;border-radius:4px;padding:3px;font-size:12px;margin-left:5px}.order{display:block;text-align:center;color:white;background:#198a4d;text-decoration:none;border-radius:9px;padding:12px;font-weight:800}.photo-share{display:block;width:100%;margin-top:8px;padding:11px;border:1px solid #6b6b6b;border-radius:9px;background:#333;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.photo-share:disabled{opacity:.6}.note{text-align:center;color:#ddd;margin:19px}.end{text-align:center;padding:35px}</style></head><body>
+<header><a href="./gallery.html">👑 FLEX ZONE</a></header><main><div id="active-sale"><section class="hero"><h2>SPORTS & LIFESTYLE</h2><h1>SHOP THE COLLECTION</h1><p>MEN'S SPORTSWEAR · SNEAKERS · JACKETS & MORE</p><small>Delivery all over Lebanon • WhatsApp 70 828 465</small></section><p class="note">كل الأسعار موجودة تحت الصور — اختار القطعة واطلب عالواتساب</p><div class="grid" id="grid">Loading products…</div></div></main>
+<script>
+const cash=n=>Number(n).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1');
+fetch('./products.json?refresh='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(items=>{
+const grid=document.getElementById('grid');grid.replaceChildren();
+for(const p of items){if(!p||p.available===false||!p.image||!(Number(p.price)>0))continue;
+const sale=cash(p.price),card=document.createElement('article');card.className='card';
+const img=document.createElement('img');
+const imageURL=new URL('./'+String(p.image).replace(/^\/+/,''),location.href);
+let tries=0;
+img.alt=p.name||'Product';img.loading='lazy';img.decoding='async';
+img.onerror=()=>{
+  if(tries++<2){
+    const retry=new URL(imageURL.href);
+    retry.searchParams.set('retry',String(Date.now())+'-'+tries);
+    img.src=retry.href;
+  }else{
+    img.onerror=null;
+    img.style.display='none';
+    const notice=document.createElement('div');
+    notice.style.cssText='aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:18px;background:#222;color:#ccc';
+    const reload=document.createElement('button');
+    reload.type='button';reload.textContent='↻ Reload product image';
+    reload.style.cssText='padding:10px;border:1px solid #aaa;border-radius:8px;background:#333;color:#fff';
+    reload.onclick=()=>{tries=0;notice.remove();img.style.display='block';img.src=imageURL.href+'?reload='+Date.now();};
+    notice.append(reload);card.insertBefore(notice,img.nextSibling);
+  }
+};
+img.src=imageURL.href;card.append(img);
+const info=document.createElement('div');info.className='info';const name=document.createElement('div');name.className='name';name.textContent=p.name;info.append(name);
+const prices=document.createElement('div');prices.className='prices';const now=document.createElement('span');now.className='new';now.style.color='#f5c842';now.textContent='$'+sale;prices.append(now);info.append(prices);
+const photoURL=imageURL.href;
+const message='مرحبا FLEX ZONE، بدي هالقطعة:'+
+  '\n'+(p.name||'Product')+
+  '\nالسعر: '+sale+'$'+
+  (p.colors?'\nاللون: '+p.colors:'')+
+  '\nصورة القطعة: '+photoURL+
+  '\nخبروني عن المقاسات المتوفرة.';
+const order=document.createElement('a');
+order.className='order';order.textContent='اطلب عبر واتساب';
+order.href='https://wa.me/96170828465?text='+encodeURIComponent(message);
+order.target='_blank';order.rel='noopener';info.append(order);
+const share=document.createElement('button');
+share.type='button';share.className='photo-share';
+share.textContent='اسأل عن المقاس مع صورة القطعة';
+let photoFile=null, preparing=null;
+function preparePhoto(){
+  if(photoFile)return Promise.resolve(photoFile);
+  if(preparing)return preparing;
+  preparing=(async()=>{
+    const response=await fetch(photoURL);
+    if(!response.ok)throw Error('image unavailable');
+    const blob=await response.blob();
+    const picture=new Image();
+    const objectURL=URL.createObjectURL(blob);
+    try{
+      await new Promise((resolve,reject)=>{picture.onload=resolve;picture.onerror=reject;picture.src=objectURL;});
+      const canvas=document.createElement('canvas');
+      canvas.width=picture.naturalWidth;canvas.height=picture.naturalHeight;
+      const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(picture,0,0);
+      const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.9));
+      if(!jpeg)throw Error('image conversion failed');
+      photoFile=new File([jpeg],'FLEX-ZONE-product.jpg',{type:'image/jpeg'});
+      return photoFile;
+    }finally{URL.revokeObjectURL(objectURL);}
+  })().finally(()=>{preparing=null;});
+  return preparing;
+}
+share.addEventListener('click',async()=>{
+  if(!navigator.share||!navigator.canShare){
+    alert('لإرسال الصورة الفعلية، افتح الصفحة في Safari أو Chrome. يمكنك أيضاً حفظ صورة القطعة وإرفاقها في واتساب.');
+    return;
+  }
+  if(!photoFile){
+    share.disabled=true;share.textContent='عم نجهّز الصورة…';
+    try{await preparePhoto();share.textContent='الصورة جاهزة — اضغط لإرسالها';}
+    catch(e){share.textContent='إعادة تجهيز الصورة';alert('تعذّر تجهيز الصورة. جرّب مرة ثانية أو افتحها في Safari.');}
+    finally{share.disabled=false;}
+    return;
+  }
+  try{
+    if(!navigator.canShare({files:[photoFile]}))throw Error('unsupported');
+    await navigator.share({files:[photoFile],text:message});
+  }catch(error){
+    if(error.name!=='AbortError')alert('تعذّرت مشاركة الصورة. افتح الصفحة في Safari أو Chrome، أو احفظ الصورة وأرفقها في واتساب.');
+  }
+});
+if(typeof IntersectionObserver==='function'){
+  const observer=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();preparePhoto().catch(()=>{});}
+  },{rootMargin:'100px'});
+  observer.observe(share);
+}
+img.style.cursor='pointer';
+img.tabIndex=0;
+img.setAttribute('role','button');
+img.setAttribute('aria-label','اسأل عن مقاس '+p.name+' وأرسل الصورة');
+img.addEventListener('click',()=>share.click());
+img.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();share.click();}});
+info.append(share);card.append(info);grid.append(card);}
+if(!grid.children.length)grid.textContent='No products available.';
+}).catch(()=>document.getElementById('grid').textContent='Could not load products. Please refresh.');
+</script></body></html>
