@@ -2127,5 +2127,19 @@
     ],
     "image": "/media/north-face-black-light-2.jpg",
     "available": true
+  },
+  {
+    "name": "ON Men's Full-Zip Hooded Tracksuit",
+    "price": 65,
+    "colors": "Navy Blue / Blue",
+    "description": "Men's two-piece ON tracksuit featuring a full-zip hooded jacket with adjustable drawstrings, a zippered chest pocket, side pockets and a two-tone blue design. Matching navy blue pants with an elastic waistband and side pockets. Modern sporty style, ideal for training and everyday casual wear. Delivery all over Lebanon.",
+    "sizes": [
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL"
+    ],
+    "image": "/media/on-navy-blue-tracksuit.jpg",
+    "available": true
   }
 ]
