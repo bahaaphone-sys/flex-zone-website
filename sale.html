@@ -45,8 +45,7 @@ const message='مرحبا FLEX ZONE، بدي هالقطعة من عرض 25%:'+
   '\n'+(p.name||'Product')+
   '\nالسعر بعد الخصم: '+sale+'$'+
   (p.colors?'\nاللون: '+p.colors:'')+
-  (photoURL?'\nصورة القطعة: '+photoURL:'')+
-  '\nخبروني عن المقاسات المتوفرة.';
+  (photoURL?'\nصورة القطعة: '+photoURL:'');
 const order=document.createElement('a');
 order.className='order';order.textContent='اطلب عالواتساب';
 order.href='https://wa.me/96170828465?text='+encodeURIComponent(message);
