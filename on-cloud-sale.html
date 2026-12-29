@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#141416">
+<title>FLEX ZONE | ON CLOUD SHOES — $30</title>
+<meta name="description" content="ON CLOUD running shoes: $30 instead of $45. Sizes 40–45. Delivery across Lebanon.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FLEX ZONE">
+<meta property="og:title" content="ON CLOUD SHOES — $30 | FLEX ZONE"><meta property="og:description" content="All ON CLOUD shoes in this offer: $30 instead of $45. Delivery all over Lebanon.">
+<meta property="og:url" content="https://bahaaphone-sys.github.io/flex-zone-website/on-cloud-sale.html"><meta property="og:image" content="https://bahaaphone-sys.github.io/flex-zone-website/media/optimized/2737c7a9cb57546d5d74.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4f2;color:#151517;font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif}header{background:#141416;color:white;padding:18px 22px;font-weight:950;font-size:24px;letter-spacing:-1px}header span{color:#f24b40}.wrap{max-width:1160px;margin:auto;padding:18px 14px 38px}.hero{background:#141416;color:white;border-radius:20px;padding:28px 24px;display:flex;align-items:center;gap:22px;justify-content:space-between;flex-wrap:wrap}.hero h1{font-size:clamp(36px,7vw,70px);line-height:1;margin:4px 0 12px;letter-spacing:-.05em}.hero p{margin:0;color:#d2d2d5;font-weight:600}.hero .offer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hero .old{font-size:24px;color:#bbb;text-decoration:line-through}.hero strong{font-size:clamp(52px,10vw,90px);line-height:1;color:#fff}.badge{background:#e74339;color:white;border-radius:8px;padding:7px 10px;font-weight:900;font-size:13px;white-space:nowrap}.details{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:19px 3px;font-size:14px;color:#535357;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.card{background:white;border:1px solid #e6e6e3;border-radius:15px;overflow:hidden;display:flex;flex-direction:column}.photo{display:block;width:100%;aspect-ratio:1.30;object-fit:contain;background:#fbfbfb}.info{padding:14px;display:flex;flex:1;flex-direction:column}.name{font-size:15px;font-weight:850;line-height:1.3;margin:0 0 6px}.color{font-size:13px;color:#666;min-height:36px}.prices{display:flex;align-items:center;gap:8px;margin:12px 0}.prices del{font-size:15px;color:#797979}.prices strong{font-size:29px;color:#d9362e}.size-label{font-size:13px;color:#555;margin:0 0 5px}select{border:1px solid #ddd;border-radius:8px;color:#222;background:white;padding:9px;font:inherit;width:100%;margin-bottom:10px}.order{display:block;background:#137944;color:white;text-decoration:none;border-radius:9px;text-align:center;padding:12px 6px;font-weight:800;margin-top:auto;line-height:1.3}.order:focus-visible,select:focus-visible{outline:3px solid #e74339;outline-offset:2px}.status{grid-column:1/-1;text-align:center;padding:25px;color:#666}footer{text-align:center;color:#666;font-size:13px;margin-top:30px} @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero{padding:22px 16px;gap:18px}.hero strong{font-size:62px}.info{padding:10px}.name{font-size:13px}.color{font-size:12px;min-height:32px}.prices strong{font-size:25px}.order{font-size:13px}.photo{aspect-ratio:1.2}}
+</style></head><body>
+<header>FLEX <span>ZONE</span></header>
+<main class="wrap"><section class="hero"><div><h1>ON CLOUD<br>SHOES</h1><p>Running shoes · Special offer</p></div><div class="offer"><span class="old">$45</span><strong>$30</strong><span class="badge">33% OFF</span></div></section>
+<div class="details"><span>Sizes 40–45 · While stocks last</span><span dir="rtl" lang="ar">توصيل لكل لبنان 🇱🇧</span></div>
+<section id="grid" class="grid" aria-label="ON Cloud shoes"><p class="status" role="status">Loading shoes…</p></section>
+<footer>FLEX ZONE · Delivery all over Lebanon</footer></main>
+<script>
+const grid=document.getElementById('grid');
+function element(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
+function isShoe(p){return p&&p.available!==false&&/^ON\\s+CLOUD\\b.*\\bSHOES\\b/i.test(p.name||'');}
+function render(p){
+ const card=element('article','card'),info=element('div','info');
+ const photoURL=p.image?new URL('./'+String(p.image).replace(/^\\/+/,''),location.href).href:'';
+ if(photoURL){const pic=element('img','photo');pic.src=photoURL;pic.alt=p.name;pic.loading='lazy';pic.decoding='async';card.append(pic);}
+ const color=p.colors==='45'&&/GREY BLUE/i.test(p.name)?'Grey / Light Blue / Navy':p.colors;
+ info.append(element('h2','name',p.name.replace(/ON CLOUD /i,'')),element('div','color',color||''));
+ const prices=element('div','prices');prices.append(element('del','','$45'),element('strong','','$30'));info.append(prices);
+ const sizes=Array.isArray(p.sizes)?p.sizes.map(String):[];
+ const select=element('select');select.setAttribute('aria-label','Select shoe size');
+ select.append(new Option('Choose size / المقاس',''));sizes.forEach(s=>select.append(new Option(s,s)));
+ if(sizes.length){info.append(element('div','size-label','Size / المقاس'),select);}
+ const order=element('a','order','اطلب عالواتساب');order.target='_blank';order.rel='noopener';order.lang='ar';order.dir='rtl';
+ function update(){const msg=['مرحبا FLEX ZONE، بدي هالقطعة من عرض ON CLOUD:',p.name,'السعر بعد الخصم: $30',color?'اللون: '+color:'',select.value?'المقاس: '+select.value:'',photoURL?'صورة القطعة: '+photoURL:''].filter(Boolean).join('\\n');order.href='https://wa.me/96170828465?text='+encodeURIComponent(msg);}
+ select.addEventListener('change',update);update();info.append(order);card.append(info);grid.append(card);
+}
+fetch('./products.json?refresh='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(items=>{grid.replaceChildren();items.filter(isShoe).forEach(render);if(!grid.children.length)grid.append(element('p','status','No ON Cloud shoes available at the moment.'));}).catch(()=>{grid.replaceChildren(element('p','status','Could not load shoes. Please refresh the page.'));});
+</script></body></html>
