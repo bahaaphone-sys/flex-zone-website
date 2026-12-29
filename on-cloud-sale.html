@@ -16,10 +16,10 @@
 <script>
 const grid=document.getElementById('grid');
 function element(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
-function isShoe(p){return p&&p.available!==false&&/^ON\\s+CLOUD\\b.*\\bSHOES\\b/i.test(p.name||'');}
+function isShoe(p){return p&&p.available!==false&&/^ON\s+CLOUD\b.*\bSHOES\b/i.test(p.name||'');}
 function render(p){
  const card=element('article','card'),info=element('div','info');
- const photoURL=p.image?new URL('./'+String(p.image).replace(/^\\/+/,''),location.href).href:'';
+ const photoURL=p.image?new URL('./'+String(p.image).replace(/^\/+/,''),location.href).href:'';
  if(photoURL){const pic=element('img','photo');pic.src=photoURL;pic.alt=p.name;pic.loading='lazy';pic.decoding='async';card.append(pic);}
  const color=p.colors==='45'&&/GREY BLUE/i.test(p.name)?'Grey / Light Blue / Navy':p.colors;
  info.append(element('h2','name',p.name.replace(/ON CLOUD /i,'')),element('div','color',color||''));
@@ -29,7 +29,7 @@ function render(p){
  select.append(new Option('Choose size / المقاس',''));sizes.forEach(s=>select.append(new Option(s,s)));
  if(sizes.length){info.append(element('div','size-label','Size / المقاس'),select);}
  const order=element('a','order','اطلب عالواتساب');order.target='_blank';order.rel='noopener';order.lang='ar';order.dir='rtl';
- function update(){const msg=['مرحبا FLEX ZONE، بدي هالقطعة من عرض ON CLOUD:',p.name,'السعر بعد الخصم: $30',color?'اللون: '+color:'',select.value?'المقاس: '+select.value:'',photoURL?'صورة القطعة: '+photoURL:''].filter(Boolean).join('\\n');order.href='https://wa.me/96170828465?text='+encodeURIComponent(msg);}
+ function update(){const msg=['مرحبا FLEX ZONE، بدي هالقطعة من عرض ON CLOUD:',p.name,'السعر بعد الخصم: $30',color?'اللون: '+color:'',select.value?'المقاس: '+select.value:'',photoURL?'صورة القطعة: '+photoURL:''].filter(Boolean).join('\n');order.href='https://wa.me/96170828465?text='+encodeURIComponent(msg);}
  select.addEventListener('change',update);update();info.append(order);card.append(info);grid.append(card);
 }
 fetch('./products.json?refresh='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(items=>{grid.replaceChildren();items.filter(isShoe).forEach(render);if(!grid.children.length)grid.append(element('p','status','No ON Cloud shoes available at the moment.'));}).catch(()=>{grid.replaceChildren(element('p','status','Could not load shoes. Please refresh the page.'));});
